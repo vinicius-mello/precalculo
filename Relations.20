@@ -1,0 +1,65 @@
+%!PS
+%%BoundingBox: -1 -1 75 150 
+%%HiResBoundingBox: -0.24907 -0.24907 74.96869 149.68831 
+%%Creator: MetaPost 1.504
+%%CreationDate: 2014.02.01:1459
+%%Pages: 1
+%%BeginProlog
+%%EndProlog
+%%Page: 1 1
+ 0 0 0 setrgbcolor 0.49814
+ 0 dtransform exch truncate exch idtransform pop setlinewidth [] 0 setdash
+ 1 setlinecap 1 setlinejoin 10 setmiterlimit
+newpath 44.83177 134.49532 moveto
+44.83177 0 lineto stroke
+ 0 0.49814 dtransform truncate idtransform setlinewidth pop
+newpath 46.32617 2.98878 moveto
+45.38542 2.28323 44.83177 1.17593 44.83177 0 curveto
+44.83177 1.17593 44.27812 2.28323 43.33737 2.98878 curveto stroke
+newpath 44.83177 135.98972 moveto
+44.43541 135.98972 44.05534 135.83223 43.7751 135.55199 curveto
+43.49486 135.27174 43.33737 134.89168 43.33737 134.49532 curveto
+43.33737 134.09895 43.49486 133.71889 43.7751 133.43864 curveto
+44.05534 133.1584 44.43541 133.00092 44.83177 133.00092 curveto
+45.22813 133.00092 45.6082 133.1584 45.88844 133.43864 curveto
+46.16869 133.71889 46.32617 134.09895 46.32617 134.49532 curveto
+46.32617 134.89168 46.16869 135.27174 45.88844 135.55199 curveto
+45.6082 135.83223 45.22813 135.98972 44.83177 135.98972 curveto closepath fill
+newpath 0 59.7757 moveto
+74.71962 59.7757 lineto stroke
+newpath 69.73831 62.26636 moveto
+70.91425 60.69844 72.75974 59.7757 74.71962 59.7757 curveto
+72.75974 59.7757 70.91425 58.85295 69.73831 57.28503 curveto stroke
+ 0.49814 0 dtransform exch truncate exch idtransform pop setlinewidth
+newpath 14.94392 0 moveto
+14.94392 149.43924 lineto stroke
+ 0 0.49814 dtransform truncate idtransform setlinewidth pop
+newpath 12.45326 144.45793 moveto
+14.02118 145.63387 14.94392 147.47935 14.94392 149.43924 curveto
+14.94392 147.47935 15.86667 145.63387 17.43459 144.45793 curveto stroke
+ 0.49814 0 dtransform exch truncate exch idtransform pop setlinewidth
+newpath 29.88785 57.78317 moveto
+29.88785 61.76822 lineto stroke
+newpath 44.83177 57.78317 moveto
+44.83177 61.76822 lineto stroke
+newpath 59.7757 57.78317 moveto
+59.7757 61.76822 lineto stroke
+ 0 0.49814 dtransform truncate idtransform setlinewidth pop
+newpath 16.93645 14.94392 moveto
+12.9514 14.94392 lineto stroke
+newpath 16.93645 29.88785 moveto
+12.9514 29.88785 lineto stroke
+newpath 16.93645 44.83177 moveto
+12.9514 44.83177 lineto stroke
+newpath 16.93645 74.71962 moveto
+12.9514 74.71962 lineto stroke
+newpath 16.93645 89.66354 moveto
+12.9514 89.66354 lineto stroke
+newpath 16.93645 104.60747 moveto
+12.9514 104.60747 lineto stroke
+newpath 16.93645 119.55139 moveto
+12.9514 119.55139 lineto stroke
+newpath 16.93645 134.49532 moveto
+12.9514 134.49532 lineto stroke
+showpage
+%%EOF

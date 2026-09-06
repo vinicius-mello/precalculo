@@ -1,0 +1,57 @@
+%!PS
+%%BoundingBox: -1 -1 120 121 
+%%HiResBoundingBox: -0.24907 -0.57285 119.80046 120.12424 
+%%Creator: MetaPost 1.504
+%%CreationDate: 2014.02.01:1459
+%%Pages: 1
+%%BeginProlog
+%%EndProlog
+%%Page: 1 1
+ 0 0 0 setrgbcolor 0.49814
+ 0 dtransform exch truncate exch idtransform pop setlinewidth [] 0 setdash
+ 1 setlinecap 1 setlinejoin 10 setmiterlimit
+newpath 14.94392 57.78317 moveto
+14.94392 61.76822 lineto stroke
+newpath 29.88785 57.78317 moveto
+29.88785 61.76822 lineto stroke
+newpath 44.83177 57.78317 moveto
+44.83177 61.76822 lineto stroke
+newpath 74.71962 57.78317 moveto
+74.71962 61.76822 lineto stroke
+newpath 89.66354 57.78317 moveto
+89.66354 61.76822 lineto stroke
+newpath 104.60747 57.78317 moveto
+104.60747 61.76822 lineto stroke
+ 0 0.49814 dtransform truncate idtransform setlinewidth pop
+newpath 61.76822 74.71962 moveto
+57.78317 74.71962 lineto stroke
+newpath 61.76822 89.66354 moveto
+57.78317 89.66354 lineto stroke
+newpath 61.76822 104.60747 moveto
+57.78317 104.60747 lineto stroke
+newpath 61.76822 44.83177 moveto
+57.78317 44.83177 lineto stroke
+newpath 61.76822 29.88785 moveto
+57.78317 29.88785 lineto stroke
+newpath 61.76822 14.94392 moveto
+57.78317 14.94392 lineto stroke
+newpath 0 59.7757 moveto
+119.55139 59.7757 lineto stroke
+newpath 116.5626 61.2701 moveto
+117.26816 60.32935 118.37546 59.7757 119.55139 59.7757 curveto
+118.37546 59.7757 117.26816 59.22205 116.5626 58.2813 curveto stroke
+newpath 2.98878 58.2813 moveto
+2.28323 59.22205 1.17593 59.7757 0 59.7757 curveto
+1.17593 59.7757 2.28323 60.32935 2.98878 61.2701 curveto stroke
+ 1.14569 0 dtransform exch truncate exch idtransform pop setlinewidth
+newpath 59.7757 119.55139 moveto
+59.7757 0 lineto stroke
+ 0 1.14569 dtransform truncate idtransform setlinewidth pop
+newpath 61.2701 2.98878 moveto
+60.32935 2.28323 59.7757 1.17593 59.7757 0 curveto
+59.7757 1.17593 59.22205 2.28323 58.2813 2.98878 curveto stroke
+newpath 58.2813 116.5626 moveto
+59.22205 117.26816 59.7757 118.37546 59.7757 119.55139 curveto
+59.7757 118.37546 60.32935 117.26816 61.2701 116.5626 curveto stroke
+showpage
+%%EOF

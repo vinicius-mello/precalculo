@@ -1,0 +1,280 @@
+\documentclass[11pt,a4paper]{article}
+%\oddsidemargin 0in
+%\evensidemargin 0in
+%\marginparwidth 0in
+%\textheight 8in
+%\textwidth 6.5in
+%\topmargin 0in
+\usepackage[margin=3cm]{geometry}
+\usepackage[scaled]{helvet}
+\renewcommand\familydefault{\sfdefault} 
+\usepackage[T1]{fontenc}
+\usepackage{sansmath} % Enables turning on sans-serif math mode, and using other environments
+\sansmath % Enable sans-serif math for rest of document
+
+\usepackage[brazil]{babel}
+\usepackage{amssymb,amsmath,amsthm,fancyhdr,supertabular,longtable,hhline}
+\usepackage{colortbl}
+\usepackage{import, multicol,boxedminipage}
+\usepackage{chapterfolder}
+\usepackage[metapost,truebbox]{mfpic}
+\usepackage[pdflatex]{graphicx}
+\usepackage{makeidx}
+\usepackage[utf8]{inputenc}
+\usepackage[colorlinks, hyperindex, plainpages=false, linkcolor=blue, urlcolor=blue, pdfpagelabels]{hyperref}
+\usepackage[all]{hypcap}
+\usepackage{cancel}
+\usepackage{sectsty}
+\usepackage{textcomp}
+\allsectionsfont{\mdseries \scshape}
+\definecolor{ResultColor}{gray}{0.9}
+\theoremstyle{definition}  % this prevents the text in definitions, theorems, e corollaries do being italicized
+%\newtheorem{defn}{Definition}[chapter]
+%\newtheorem{thm}{Theorem}[chapter]
+%\newtheorem{cor}[thm]{Corollary}
+%\newtheorem{eqn}{equação}[chapter]
+%\newtheorem{ex}{exemplo}[section]
+%\newtheorem{fig}{\sc Figure}[chapter]
+\setlength{\parindent}{0in}
+\newcommand{\bbm}{\begin{boxedminipage}{6.41in}}
+\newcommand{\ebm}{\end{boxedminipage}}
+\usepackage{array}
+\setlength{\extrarowheight}{2pt}
+\usepackage{cancel}
+\usepackage{sectsty}
+\newcounter{HW}
+\newcounter{HWindent}
+\begin{document}
+\title{Exercícios de Pré-Cálculo
+\footnote{Exercícios traduzidos e adaptados 
+do livro \href{http://stitz-zeager.com/}{Precalculus, 3rd Edition}, disponibilizado 
+de acordo com a licença \href{http://creativecommons.org/licenses/by-nc-sa/3.0/deed.en_US}{Creative Commons
+(CC BY-NC-SA 3.0)} pelos
+professores Carl Stitz e Jeff Zeager.}}
+\author{Grupo do Pré-Cálculo/UFBA}
+\date{Fevereiro 2024}
+\maketitle
+
+\tableofcontents 
+
+\newpage
+
+%\allsectionsfont{\scshape}
+
+%\chapter{relações e funções}
+
+%\section{Sets of Real números e O Cartesian Coordinate plano}
+
+\section{Intervalos e Plano Cartesiano}
+
+\input{CartesianPlane_ex}
+
+\newpage
+
+\section{Relações}
+
+\input{Relations_ex}
+
+\newpage
+
+\section{Introdução à Funções}
+
+\input{IntrotoFunctions_ex}
+
+\newpage
+
+\section{Notação de Função}
+\label{FunctionNotation}
+\input{FunctionNotation_ex}
+
+\newpage
+
+\section{Aritmética das Funções}
+
+\input{FunctionArithmetic_ex}
+
+\newpage
+
+\section{Gráficos de Equações}
+
+\input{GraphsofEquations_ex}
+
+\newpage
+
+\section{Transformações de Funções}
+\label{Transformations}
+
+\input{Transformations_ex}
+
+\newpage
+
+\section{Funções Lineares}
+\label{LinearFunctions}
+
+\input{LinearFunctions_ex}
+
+\newpage
+
+\section{Função Modular}
+\label{AbsoluteValueFunctions}
+
+\input{AbsoluteValueFunctions_ex}
+
+\newpage
+
+\section{Funções Quadráticas}
+\label{QuadraticFunctions}
+\input{QuadraticFunctions_ex}
+
+\newpage
+
+\section{Equações e Inequações Lineares, Quadráticas e Modulares}
+
+\input{Inequalities_ex}
+
+\newpage
+
+\section{Funções Polinomiais}
+\label{GraphsofPolynomials}
+\input{GraphsofPolynomials_ex}
+
+\newpage
+
+\section{Divisão de Polinômios}
+\label{Polydivision}
+
+\input{Polydivision_ex}
+
+\newpage
+
+\section{Zeros de Polinômios}
+\label{RealZeros}
+
+\input{RealZeros_ex}
+
+\newpage
+
+\section{Funções Racionais}
+\label{IntroRational}
+
+\input{IntroRational_ex}
+
+\newpage
+
+\section{Equações e Inequações Racionais}
+\label{RationalIneq}
+
+\input{RationalIneq_ex}
+
+\newpage
+
+\section{Composição de Funções}
+\label{FunctionComposition}
+
+\input{FunctionComposition_ex}
+
+\newpage
+
+\section{Função Inversa}
+\label{InverseFunctions}
+
+\input{InverseFunctions_ex}
+
+\newpage
+
+\section{Funções Algébricas}
+\label{AlgebraicFunctions}
+\input{AlgebraicFunctions_ex}
+
+\newpage
+
+\section{Introdução às Funções Exponencial e Logaritmo}
+\label{IntroExpLogs}
+
+\input{IntroExpLogs_ex}
+
+\newpage
+
+\section{Propriedades do Logaritmo}
+\label{LogProperties}
+
+\input{LogProperties_ex}
+
+\newpage
+
+\section{Equações e Inequações Exponenciais}
+\label{ExpEquations}
+
+\input{ExpEquations_ex}
+
+\newpage
+
+\section{Equações e Inequações Logarítmicas}
+\label{LogEquations}
+
+\input{LogEquations_ex}
+
+\newpage
+
+%\section{Aplicações das Funções Exponencial e Logaritmo}
+%\label{ExpLogApplications}
+
+%\input{ExpLogApplications_ex}
+
+\section{Ângulos}
+\label{Angles}
+
+\input{Angles_ex}
+
+\newpage
+
+
+\section{O Círculo Unitário}
+\label{TheUnitCircle}
+
+\input{TheUnitCircle_ex}
+
+\newpage
+
+
+\section{Funções Circulares}
+\label{CircularFunctions}
+
+\input{CircularFunctions_ex}
+
+\newpage
+
+
+\section{Identidades Trigonométricas}
+\label{Identities}
+
+\input{Identities_ex}
+
+\newpage
+
+
+\section{Gráficos das Funções Trigonométricas}
+\label{TrigGraphs}
+
+\input{TrigGraphs_ex}
+
+\newpage
+
+
+\section{Funções Trigonométricas Inversas}
+\label{ArcTrig}
+
+\input{ArcTrig_ex}
+
+\newpage
+
+
+\section{Equações e Inequações Trigonométricas}
+\label{TrigEquIneq}
+
+\input{TrigEquIneq_ex}
+
+\newpage
+
+
+\end{document}

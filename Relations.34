@@ -1,0 +1,47 @@
+%!PS
+%%BoundingBox: -1 -1 120 75 
+%%HiResBoundingBox: -0.24907 -0.24907 119.80046 74.96869 
+%%Creator: MetaPost 1.504
+%%CreationDate: 2014.02.01:1459
+%%Pages: 1
+%%BeginProlog
+%%EndProlog
+%%Page: 1 1
+ 0 0 0 setrgbcolor 0 0.49814 dtransform truncate idtransform setlinewidth pop
+ [] 0 setdash 1 setlinecap 1 setlinejoin 10 setmiterlimit
+newpath 0 29.88785 moveto
+119.55139 29.88785 lineto stroke
+newpath 116.5626 31.38225 moveto
+117.26816 30.4415 118.37546 29.88785 119.55139 29.88785 curveto
+118.37546 29.88785 117.26816 29.3342 116.5626 28.39345 curveto stroke
+newpath 2.98878 28.39345 moveto
+2.28323 29.3342 1.17593 29.88785 0 29.88785 curveto
+1.17593 29.88785 2.28323 30.4415 2.98878 31.38225 curveto stroke
+newpath 0 59.7757 moveto
+119.55139 59.7757 lineto stroke
+newpath 114.57008 62.26636 moveto
+115.74602 60.69844 117.5915 59.7757 119.55139 59.7757 curveto
+117.5915 59.7757 115.74602 58.85295 114.57008 57.28503 curveto stroke
+ 0.49814 0 dtransform exch truncate exch idtransform pop setlinewidth
+newpath 59.7757 0 moveto
+59.7757 74.71962 lineto stroke
+ 0 0.49814 dtransform truncate idtransform setlinewidth pop
+newpath 57.28503 69.73831 moveto
+58.85295 70.91425 59.7757 72.75974 59.7757 74.71962 curveto
+59.7757 72.75974 60.69844 70.91425 62.26636 69.73831 curveto stroke
+ 0.49814 0 dtransform exch truncate exch idtransform pop setlinewidth
+newpath 14.94392 57.78317 moveto
+14.94392 61.76822 lineto stroke
+newpath 29.88785 57.78317 moveto
+29.88785 61.76822 lineto stroke
+newpath 44.83177 57.78317 moveto
+44.83177 61.76822 lineto stroke
+ 0 0.49814 dtransform truncate idtransform setlinewidth pop
+newpath 61.76822 44.83177 moveto
+57.78317 44.83177 lineto stroke
+newpath 61.76822 29.88785 moveto
+57.78317 29.88785 lineto stroke
+newpath 61.76822 14.94392 moveto
+57.78317 14.94392 lineto stroke
+showpage
+%%EOF
