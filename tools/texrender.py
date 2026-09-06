@@ -188,7 +188,7 @@ def render_node(node, ctx):
                 f'<li id="ex-{num}" value="{num}" class="has-answer">'
                 f'<div class="ex-row"><div class="ex-body">{inner}</div>'
                 f'<span class="ans-badge" tabindex="0" role="button" '
-                f'aria-label="Mostrar resposta">resposta</span></div>'
+                f'aria-pressed="false" aria-label="Mostrar resposta">resposta</span></div>'
                 f'<div class="ans-pop">{answer_html}</div></li>'
             )
         if is_top and num:
