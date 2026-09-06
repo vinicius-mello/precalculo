@@ -284,7 +284,7 @@ TPL_INDEX = """<!doctype html>
 <h1>Exercícios de Pré-Cálculo</h1>
 <p class="lede">Tradução e adaptação, pelo Grupo do Pré-Cálculo/UFBA, dos exercícios do livro
 <a href="http://stitz-zeager.com/" target="_blank" rel="noopener">Precalculus, 3rd Edition</a>
-de Carl Stitz e Jeff Zeager (CC BY-NC-SA 3.0). Passe o mouse sobre <span class="ans-badge sample">resposta</span> em qualquer exercício para conferir a solução.</p>
+de Carl Stitz e Jeff Zeager (CC BY-NC-SA 3.0). Clique em <span class="ans-badge sample">resposta</span> em qualquer exercício para conferir a solução.</p>
 {sections}
 </main>
 </body></html>
