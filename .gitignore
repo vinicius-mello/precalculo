@@ -6,3 +6,10 @@
 *.fls
 *.fdb_latexmk
 *.synctex.gz
+
+# Estado interno do Claude Code
+.claude/
+
+# figuras/gerado/*.mp é reescrito a cada compilação do LaTeX/mfpic
+# (só muda o comentário de data/hora); as peças .N são o que importa.
+figuras/gerado/*.mp
