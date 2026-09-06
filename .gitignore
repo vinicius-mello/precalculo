@@ -6,6 +6,9 @@
 *.fls
 *.fdb_latexmk
 *.synctex.gz
+*.idx
+*.ind
+*.ilg
 
 # Estado interno do Claude Code
 .claude/

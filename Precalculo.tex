@@ -1,282 +1,463 @@
-\documentclass[11pt,a4paper]{article}
-%\oddsidemargin 0in
-%\evensidemargin 0in
-%\marginparwidth 0in
-%\textheight 8in
-%\textwidth 6.5in
-%\topmargin 0in
+\documentclass[11pt,a4paper]{report}
+
+% ---------------------------------------------------------------------------
+% Geometria e tipografia
+% ---------------------------------------------------------------------------
 \usepackage[margin=3cm]{geometry}
 \usepackage[scaled]{helvet}
-\renewcommand\familydefault{\sfdefault} 
+\renewcommand\familydefault{\sfdefault}
 \usepackage[T1]{fontenc}
-\usepackage{sansmath} % Enables turning on sans-serif math mode, and using other environments
-\sansmath % Enable sans-serif math for rest of document
+\usepackage{sansmath}
+\sansmath
 
 \usepackage[brazil]{babel}
-\usepackage{amssymb,amsmath,amsthm,fancyhdr,supertabular,longtable,hhline}
+\usepackage{amssymb,amsmath,amsthm,supertabular,longtable,hhline}
 \usepackage{colortbl}
-\usepackage{import, multicol,boxedminipage}
-\usepackage{chapterfolder}
+\usepackage{multicol}
 \usepackage[metapost,truebbox]{mfpic}
 \usepackage[pdflatex]{graphicx}
 \usepackage{makeidx}
+\makeindex
 \usepackage[utf8]{inputenc}
-\usepackage[colorlinks, hyperindex, plainpages=false, linkcolor=blue, urlcolor=blue, pdfpagelabels]{hyperref}
-\usepackage[all]{hypcap}
-\usepackage{cancel}
-\usepackage{sectsty}
 \usepackage{textcomp}
-\allsectionsfont{\mdseries \scshape}
-\definecolor{ResultColor}{gray}{0.9}
-\theoremstyle{definition}  % this prevents the text in definitions, theorems, e corollaries do being italicized
-%\newtheorem{defn}{Definition}[chapter]
-%\newtheorem{thm}{Theorem}[chapter]
-%\newtheorem{cor}[thm]{Corollary}
-%\newtheorem{eqn}{equação}[chapter]
-%\newtheorem{ex}{exemplo}[section]
-%\newtheorem{fig}{\sc Figure}[chapter]
-\setlength{\parindent}{0in}
-\newcommand{\bbm}{\begin{boxedminipage}{6.41in}}
-\newcommand{\ebm}{\end{boxedminipage}}
 \usepackage{array}
 \setlength{\extrarowheight}{2pt}
-\usepackage{cancel}
-\usepackage{sectsty}
+\setlength{\parindent}{0in}
+
 \newcounter{HW}
 \newcounter{HWindent}
+
+% ---------------------------------------------------------------------------
+% Paleta de cores
+% ---------------------------------------------------------------------------
+\usepackage{xcolor}
+\definecolor{PrimaryBlue}{HTML}{1F4E79}
+\definecolor{AccentBlue}{HTML}{2E75B6}
+\definecolor{SummaryBg}{HTML}{EAF2FB}
+\definecolor{SummaryRule}{HTML}{2E75B6}
+
+% ---------------------------------------------------------------------------
+% Partes e capítulos
+% ---------------------------------------------------------------------------
+\usepackage{titlesec}
+
+\titleformat{\part}[display]
+  {\normalfont\bfseries\color{PrimaryBlue}\centering}
+  {\Large\MakeUppercase{\partname~\thepart}}
+  {8pt}
+  {\Huge\scshape}
+
+\titleformat{\chapter}[display]
+  {\normalfont\bfseries\color{PrimaryBlue}}
+  {\Large\chaptertitlename~\thechapter}
+  {6pt}
+  {\huge\scshape}
+  [\vspace{4pt}{\color{AccentBlue}\titlerule[1.2pt]}]
+
+\titlespacing*{\chapter}{0pt}{10pt}{20pt}
+
+% ---------------------------------------------------------------------------
+% Cabeçalho e rodapé
+% ---------------------------------------------------------------------------
+\usepackage{fancyhdr}
+\setlength{\headheight}{24pt}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\chaptermark}[1]{\markboth{#1}{}}
+\fancyhead[L]{\small\scshape Exercícios de Pré-Cálculo}
+\fancyhead[R]{\small\scshape \leftmark}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{AccentBlue}\leaders\hrule height \headrulewidth\hfill}}
+\fancypagestyle{plain}{%
+  \fancyhf{}
+  \fancyfoot[C]{\small\thepage}
+  \renewcommand{\headrulewidth}{0pt}
+}
+
+% ---------------------------------------------------------------------------
+% Caixa de resumo de capítulo
+% ---------------------------------------------------------------------------
+\usepackage[most]{tcolorbox}
+\newtcolorbox{resumo}{%
+  colback=SummaryBg,
+  colframe=SummaryRule,
+  boxrule=0.6pt,
+  arc=2mm,
+  left=10pt, right=10pt, top=6pt, bottom=6pt,
+  fontupper=\small,
+  before skip=6pt, after skip=14pt,
+  title={\textsc{Resumo do capítulo}},
+  fonttitle=\small\bfseries\color{PrimaryBlue},
+  colbacktitle=SummaryBg,
+  coltitle=PrimaryBlue,
+  boxsep=2pt,
+  attach title to upper={\par\vspace{2pt}}
+}
+
+% ---------------------------------------------------------------------------
+% Links e referências (carregado por último, como recomenda o pacote)
+% ---------------------------------------------------------------------------
+\usepackage[colorlinks, hyperindex, plainpages=false, linkcolor=AccentBlue, urlcolor=AccentBlue, citecolor=AccentBlue, pdfpagelabels]{hyperref}
+\usepackage[all]{hypcap}
+
 \begin{document}
-\title{Exercícios de Pré-Cálculo
-\footnote{Exercícios traduzidos e adaptados 
-do livro \href{http://stitz-zeager.com/}{Precalculus, 3rd Edition}, disponibilizado 
+
+% ---------------------------------------------------------------------------
+% Página de rosto
+% ---------------------------------------------------------------------------
+\title{\Huge\bfseries\color{PrimaryBlue}Exercícios de Pré-Cálculo%
+\footnote{\normalfont\color{black}Exercícios traduzidos e adaptados
+do livro \href{http://stitz-zeager.com/}{Precalculus, 3rd Edition}, disponibilizado
 de acordo com a licença \href{http://creativecommons.org/licenses/by-nc-sa/3.0/deed.en_US}{Creative Commons
 (CC BY-NC-SA 3.0)} pelos
-professores Carl Stitz e Jeff Zeager.}}
-\author{Grupo do Pré-Cálculo/UFBA}
-\date{Fevereiro 2024}
+professores Carl Stitz e Jeff Zeager.}\par
+\vspace{4pt}\color{AccentBlue}\rule{0.4\textwidth}{1.2pt}}
+\author{\Large Grupo do Pré-Cálculo/UFBA}
+\date{\large Fevereiro 2024}
 \maketitle
 
-\tableofcontents 
+\thispagestyle{empty}
 
-\newpage
+\tableofcontents
 
-%\allsectionsfont{\scshape}
+%============================================================================
+\part{Fundamentos: Relações e Funções}
+%============================================================================
 
-%\chapter{relações e funções}
-
-%\section{Sets of Real números e O Cartesian Coordinate plano}
-
-\section{Intervalos e Plano Cartesiano}
-
+\chapter{Intervalos e Plano Cartesiano}
+\label{CartesianPlane}
+\begin{resumo}
+Todo o cálculo de domínios, imagens e conjuntos-solução deste livro é expresso
+em notação de intervalo, por isso o capítulo começa revisando como representar
+subconjuntos da reta real dessa forma e como calcular união e interseção entre
+eles. Em seguida, o plano cartesiano é apresentado: a marcação de pontos por
+meio de pares ordenados $(x,y)$, a identificação dos quadrantes e a fórmula da
+distância entre dois pontos.
+\end{resumo}
 \input{capitulos/01-fundamentos/CartesianPlane_ex}
 
-\newpage
-
-\section{Relações}
-
+\chapter{Relações}
+\label{Relations}
+\begin{resumo}
+Uma relação é simplesmente um conjunto de pares ordenados. Este capítulo
+trata da leitura de relações a partir de conjuntos, gráficos e equações,
+extraindo delas o domínio e a imagem, testando simetria em relação aos eixos
+e à origem, e encontrando as interseções do gráfico com os eixos coordenados.
+\end{resumo}
 \input{capitulos/01-fundamentos/Relations_ex}
 
-\newpage
-
-\section{Introdução à Funções}
-
+\chapter{Introdução à Funções}
+\label{IntrotoFunctions}
+\begin{resumo}
+Uma função é uma relação especial, em que cada elemento do domínio está
+associado a exatamente um elemento da imagem. O capítulo apresenta o teste
+da reta vertical para reconhecer funções a partir de gráficos e pratica a
+determinação do domínio de uma função dada por uma fórmula, uma tabela ou um
+gráfico.
+\end{resumo}
 \input{capitulos/01-fundamentos/IntrotoFunctions_ex}
 
-\newpage
-
-\section{Notação de Função}
+\chapter{Notação de Função}
 \label{FunctionNotation}
+\begin{resumo}
+Aqui se consolida a notação $f(x)$ para representar o valor de uma função
+$f$ em $x$, incluindo a avaliação de funções em expressões algébricas (não
+apenas em números) e a determinação do domínio implícito de fórmulas com
+denominadores e radicais. O capítulo também introduz funções definidas por
+partes e algumas aplicações que modelam situações reais.
+\end{resumo}
 \input{capitulos/01-fundamentos/FunctionNotation_ex}
 
-\newpage
-
-\section{Aritmética das Funções}
-
+\chapter{Aritmética das Funções}
+\label{FunctionArithmetic}
+\begin{resumo}
+Funções podem ser somadas, subtraídas, multiplicadas e divididas exatamente
+como números, desde que se tome cuidado com o domínio resultante de cada
+operação. O capítulo também apresenta o quociente de diferenças, expressão
+que reaparecerá mais adiante no estudo da taxa de variação de uma função.
+\end{resumo}
 \input{capitulos/01-fundamentos/FunctionArithmetic_ex}
 
-\newpage
-
-\section{Gráficos de Equações}
-
+\chapter{Gráficos de Equações}
+\label{GraphsofEquations}
+\begin{resumo}
+Antes de existir uma calculadora gráfica, o esboço do gráfico de uma equação
+era feito localizando suas interseções com os eixos, testando sua simetria
+em relação aos eixos e à origem, e depois marcando pontos amostrais
+suficientes para inferir seu formato. Este capítulo pratica exatamente esse
+processo, que continua sendo a base para entender por que um gráfico tem a
+forma que tem.
+\end{resumo}
 \input{capitulos/01-fundamentos/GraphsofEquations_ex}
 
-\newpage
-
-\section{Transformações de Funções}
+\chapter{Transformações de Funções}
 \label{Transformations}
-
+\begin{resumo}
+Uma vez conhecido o gráfico de uma função ``básica'', deslocamentos verticais
+e horizontais, reflexões em torno dos eixos e alongamentos ou compressões
+permitem obter o gráfico de muitas outras funções relacionadas sem refazer
+o processo de marcação de pontos do zero. Este capítulo cataloga essas
+transformações e a ordem em que devem ser aplicadas.
+\end{resumo}
 \input{capitulos/01-fundamentos/Transformations_ex}
 
-\newpage
+%============================================================================
+\part{Funções Polinomiais e Racionais}
+%============================================================================
 
-\section{Função Afim}
+\chapter{Função Afim}
 \label{LinearFunctions}
-
+\begin{resumo}
+A função afim $f(x) = mx + b$ é o primeiro exemplo de função polinomial
+estudado em detalhe: o capítulo trata do coeficiente angular como taxa de
+variação constante, das formas ponto-inclinação e reduzida da equação de uma
+reta, das condições de paralelismo e perpendicularismo entre retas, e de
+aplicações que envolvem modelos lineares.
+\end{resumo}
 \input{capitulos/02-polinomios-racionais/LinearFunctions_ex}
 
-\newpage
-
-\section{Função Modular}
+\chapter{Função Modular}
 \label{AbsoluteValueFunctions}
-
+\begin{resumo}
+A função modular $f(x) = |x|$ tem gráfico em forma de V e serve de base para
+uma família de funções obtida por transformações. O capítulo também cobre a
+resolução algébrica de equações e inequações que envolvem valor absoluto,
+sempre dividindo em casos conforme o sinal da expressão dentro do módulo.
+\end{resumo}
 \input{capitulos/02-polinomios-racionais/AbsoluteValueFunctions_ex}
 
-\newpage
-
-\section{Funções Quadráticas}
+\chapter{Funções Quadráticas}
 \label{QuadraticFunctions}
+\begin{resumo}
+Toda função quadrática pode ser escrita na forma padrão $f(x) = a(x-h)^2 + k$,
+de onde se lê diretamente o vértice da parábola e se decide se ele é ponto de
+máximo ou de mínimo. O capítulo pratica a conversão entre a forma geral e a
+forma padrão e aplica esses resultados a problemas de otimização, como
+maximizar área ou receita.
+\end{resumo}
 \input{capitulos/02-polinomios-racionais/QuadraticFunctions_ex}
 
-\newpage
-
-\section{Equações e Inequações Lineares, Quadráticas e Modulares}
-
+\chapter{Equações e Inequações Lineares, Quadráticas e Modulares}
+\label{Inequalities}
+\begin{resumo}
+Com as funções afim, quadrática e modular já estudadas, este capítulo reúne
+a técnica do diagrama de sinais para resolver as inequações associadas a
+elas, expressando o conjunto-solução em notação de intervalo.
+\end{resumo}
 \input{capitulos/02-polinomios-racionais/Inequalities_ex}
 
-\newpage
-
-\section{Funções Polinomiais}
+\chapter{Funções Polinomiais}
 \label{GraphsofPolynomials}
+\begin{resumo}
+O capítulo generaliza o que já foi visto para funções afins e quadráticas
+para polinômios de grau qualquer: comportamento nas extremidades do gráfico,
+zeros e suas multiplicidades, e o efeito de cada multiplicidade na forma do
+gráfico perto de cada zero.
+\end{resumo}
 \input{capitulos/02-polinomios-racionais/GraphsofPolynomials_ex}
 
-\newpage
-
-\section{Divisão de Polinômios}
+\chapter{Divisão de Polinômios}
 \label{Polydivision}
-
+\begin{resumo}
+Assim como números inteiros, polinômios podem ser divididos uns pelos
+outros. Este capítulo pratica a divisão longa e a divisão sintética de
+polinômios, além do Teorema do Resto e do Teorema do Fator, que relacionam o
+resto dessa divisão às raízes do polinômio.
+\end{resumo}
 \input{capitulos/02-polinomios-racionais/Polydivision_ex}
 
-\newpage
-
-\section{Zeros de Polinômios}
+\chapter{Zeros de Polinômios}
 \label{RealZeros}
-
+\begin{resumo}
+Combinando a divisão sintética com o Teorema das Raízes Racionais e o
+Teorema das Limitantes, este capítulo desenvolve um procedimento sistemático
+para encontrar todos os zeros reais (racionais ou não) de um polinômio com
+coeficientes inteiros.
+\end{resumo}
 \input{capitulos/02-polinomios-racionais/RealZeros_ex}
 
-\newpage
-
-\section{Funções Racionais}
+\chapter{Funções Racionais}
 \label{IntroRational}
-
+\begin{resumo}
+Uma função racional é o quociente de dois polinômios, e seu domínio exclui
+os zeros do denominador. O capítulo ensina a localizar assíntotas verticais,
+horizontais e oblíquas, além de identificar buracos (descontinuidades
+removíveis) no gráfico, para então esboçá-lo com precisão.
+\end{resumo}
 \input{capitulos/02-polinomios-racionais/IntroRational_ex}
 
-\newpage
-
-\section{Equações e Inequações Racionais}
+\chapter{Equações e Inequações Racionais}
 \label{RationalIneq}
-
+\begin{resumo}
+O capítulo aplica o diagrama de sinais ao estudo de equações e inequações
+racionais, com atenção redobrada às restrições de domínio, e encerra com
+aplicações a problemas de variação direta, inversa e conjunta.
+\end{resumo}
 \input{capitulos/02-polinomios-racionais/RationalIneq_ex}
 
-\newpage
-
-\section{Composição de Funções}
+\chapter{Composição de Funções}
 \label{FunctionComposition}
-
+\begin{resumo}
+Compor duas funções significa usar a saída de uma como entrada da outra.
+Este capítulo pratica o cálculo de $(f \circ g)(x)$ a partir de fórmulas,
+tabelas e gráficos, com particular cuidado na determinação do domínio da
+função composta.
+\end{resumo}
 \input{capitulos/02-polinomios-racionais/FunctionComposition_ex}
 
-\newpage
-
-\section{Função Inversa}
+\chapter{Função Inversa}
 \label{InverseFunctions}
-
+\begin{resumo}
+Somente funções injetoras (biunívocas) possuem inversa. O capítulo ensina a
+reconhecer quando uma função é injetora, a encontrar e verificar a fórmula
+de sua inversa, e a relacionar os gráficos de $f$ e $f^{-1}$ por reflexão em
+torno da reta $y=x$.
+\end{resumo}
 \input{capitulos/02-polinomios-racionais/InverseFunctions_ex}
 
-\newpage
-
-\section{Funções Algébricas}
+\chapter{Funções Algébricas}
 \label{AlgebraicFunctions}
+\begin{resumo}
+Funções algébricas envolvem radicais, e este capítulo trata da determinação
+de seu domínio, da resolução de equações radicais elevando ambos os lados a
+uma potência (e do cuidado de descartar soluções estranhas geradas nesse
+processo), e do uso das propriedades dos radicais.
+\end{resumo}
 \input{capitulos/02-polinomios-racionais/AlgebraicFunctions_ex}
 
-\newpage
+%============================================================================
+\part{Funções Exponencial e Logarítmica}
+%============================================================================
 
-\section{Introdução às Funções Exponencial e Logaritmo}
+\chapter{Introdução às Funções Exponencial e Logaritmo}
 \label{IntroExpLogs}
-
+\begin{resumo}
+A função exponencial $f(x) = b^x$ e a função logarítmica $f(x) = \log_b(x)$
+são inversas uma da outra. O capítulo apresenta seus gráficos, domínio,
+imagem e propriedades básicas, incluindo os casos particulares da base
+natural $e$ e do logaritmo natural.
+\end{resumo}
 \input{capitulos/03-exponencial-logaritmo/IntroExpLogs_ex}
 
-\newpage
-
-\section{Propriedades do Logaritmo}
+\chapter{Propriedades do Logaritmo}
 \label{LogProperties}
-
+\begin{resumo}
+As propriedades de produto, quociente e potência do logaritmo, junto com a
+fórmula de mudança de base, permitem reescrever e simplificar expressões
+logarítmicas. Este capítulo pratica essas manipulações, essenciais para
+resolver as equações dos capítulos seguintes.
+\end{resumo}
 \input{capitulos/03-exponencial-logaritmo/LogProperties_ex}
 
-\newpage
-
-\section{Equações e Inequações Exponenciais}
+\chapter{Equações e Inequações Exponenciais}
 \label{ExpEquations}
-
+\begin{resumo}
+O capítulo reúne as principais técnicas para resolver equações e
+inequações exponenciais: igualar bases, aplicar logaritmo a ambos os lados e,
+quando necessário, usar substituição para reduzir a equação a uma forma
+polinomial conhecida.
+\end{resumo}
 \input{capitulos/03-exponencial-logaritmo/ExpEquations_ex}
 
-\newpage
-
-\section{Equações e Inequações Logarítmicas}
+\chapter{Equações e Inequações Logarítmicas}
 \label{LogEquations}
-
+\begin{resumo}
+De forma simétrica ao capítulo anterior, aqui se resolvem equações e
+inequações logarítmicas aplicando a exponencial a ambos os lados ou
+condensando expressões com as propriedades do logaritmo, sempre conferindo
+ao final se as soluções obtidas respeitam o domínio do logaritmo original.
+\end{resumo}
 \input{capitulos/03-exponencial-logaritmo/LogEquations_ex}
 
-\newpage
-
-\section{Aplicações das Funções Exponencial e Logaritmo}
+\chapter{Aplicações das Funções Exponencial e Logaritmo}
 \label{ExpLogApplications}
-
+\begin{resumo}
+Com a teoria estabelecida, este capítulo explora aplicações clássicas das
+funções exponencial e logarítmica: juros compostos e contínuos, crescimento
+e decaimento exponencial (incluindo decaimento radioativo e datação por
+carbono-14), a Lei do Resfriamento de Newton e modelos de crescimento
+populacional ajustados a dados reais.
+\end{resumo}
 \input{capitulos/03-exponencial-logaritmo/ExpLogApplications_ex}
 
-\newpage
+%============================================================================
+\part{Trigonometria}
+%============================================================================
 
-\section{Ângulos}
+\chapter{Ângulos}
 \label{Angles}
-
+\begin{resumo}
+O capítulo introduz a medida de ângulos em graus e radianos, a conversão
+entre essas unidades, e as fórmulas de comprimento de arco e de velocidade
+angular e linear associadas ao movimento circular.
+\end{resumo}
 \input{capitulos/04-trigonometria/Angles_ex}
 
-\newpage
-
-
-\section{O Círculo Unitário}
+\chapter{O Círculo Unitário}
 \label{TheUnitCircle}
-
+\begin{resumo}
+O círculo unitário permite definir seno e cosseno de qualquer ângulo, não
+apenas de ângulos agudos. Este capítulo pratica a determinação exata de
+seno e cosseno para os ângulos notáveis e seus múltiplos, usando ângulos de
+referência.
+\end{resumo}
 \input{capitulos/04-trigonometria/TheUnitCircle_ex}
 
-\newpage
-
-
-\section{Funções Circulares}
+\chapter{Funções Circulares}
 \label{CircularFunctions}
-
+\begin{resumo}
+A partir de seno e cosseno, definem-se as demais quatro funções
+trigonométricas -- tangente, cotangente, secante e cossecante -- e este
+capítulo estuda seus domínios, suas periodicidades e as identidades
+fundamentais que as relacionam.
+\end{resumo}
 \input{capitulos/04-trigonometria/CircularFunctions_ex}
 
-\newpage
-
-
-\section{Identidades Trigonométricas}
+\chapter{Identidades Trigonométricas}
 \label{Identities}
-
+\begin{resumo}
+Este capítulo desenvolve a habilidade de verificar identidades
+trigonométricas, manipulando algebricamente um dos lados de uma igualdade
+até chegar ao outro, com o auxílio das identidades fundamentais, das
+identidades de soma e diferença de arcos e das fórmulas de arco duplo e
+metade de arco.
+\end{resumo}
 \input{capitulos/04-trigonometria/Identities_ex}
 
-\newpage
-
-
-\section{Gráficos das Funções Trigonométricas}
+\chapter{Gráficos das Funções Trigonométricas}
 \label{TrigGraphs}
-
+\begin{resumo}
+O capítulo ensina a esboçar os gráficos das seis funções trigonométricas a
+partir de sua amplitude, período, deslocamento de fase e deslocamento
+vertical, generalizando as transformações de funções estudadas
+anteriormente para esse contexto periódico.
+\end{resumo}
 \input{capitulos/04-trigonometria/TrigGraphs_ex}
 
-\newpage
-
-
-\section{Funções Trigonométricas Inversas}
+\chapter{Funções Trigonométricas Inversas}
 \label{ArcTrig}
-
+\begin{resumo}
+Restringindo adequadamente seu domínio, cada função trigonométrica admite
+uma inversa. Este capítulo trata do domínio e da imagem dessas funções
+inversas e do cálculo de composições entre funções trigonométricas e suas
+inversas.
+\end{resumo}
 \input{capitulos/04-trigonometria/ArcTrig_ex}
 
-\newpage
-
-
-\section{Equações e Inequações Trigonométricas}
+\chapter{Equações e Inequações Trigonométricas}
 \label{TrigEquIneq}
-
+\begin{resumo}
+Encerrando o livro, este capítulo reúne as técnicas dos capítulos anteriores
+-- círculo unitário, identidades e propriedades das funções inversas -- para
+resolver equações e inequações trigonométricas, expressando o
+conjunto-solução em termos de todos os ângulos côngruos.
+\end{resumo}
 \input{capitulos/04-trigonometria/TrigEquIneq_ex}
 
-\newpage
-
+\clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{Índice Remissivo}
+\printindex
 
 \end{document}
