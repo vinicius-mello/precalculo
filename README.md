@@ -53,6 +53,27 @@ Na prática, para a maioria das edições de texto (que não mexem em figuras),
    `\opengraphsfile{figuras/gerado/NovoCapitulo}` (mesmo padrão dos demais).
 4. Rode `make figuras` uma vez para gerar as peças da figura, depois `make`.
 
+## Versão web
+
+`tools/` contém um gerador que converte os mesmos capítulos LaTeX em um site
+estático (com as respostas ocultas, reveladas ao passar o mouse ou tocar).
+Ele não depende de pandoc nem de nenhum motor de LaTeX-para-HTML genérico —
+é um conversor pequeno, feito sob medida para o subconjunto de comandos
+usado neste livro (`tools/texparse.py` monta uma árvore do documento,
+respeitando os mesmos `\setcounter`/`\addtocounter` que geram os saltos do
+gabarito impresso; `tools/texrender.py` a converte em HTML, deixando a
+matemática como LaTeX bruto para o KaTeX renderizar no navegador).
+
+```
+python3 tools/extract_figures.py   # renderiza cada \begin{mfpic} isolado
+                                    #   (com rótulos) como SVG em site_build/assets/fig/
+python3 tools/build_site.py        # gera o site em site_build/
+python3 -m http.server 8000 --directory site_build   # para conferir localmente
+```
+
+`site_build/` é gerado (git-ignorado); a publicação de fato vive no
+repositório `vinicius-mello.github.io`, pasta `precalculo/`.
+
 ## Notas sobre a pasta `legado/`
 
 - `main.tex`: versão antiga e incompleta do documento mestre (sem trigonometria),

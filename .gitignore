@@ -16,3 +16,9 @@
 # figuras/gerado/*.mp é reescrito a cada compilação do LaTeX/mfpic
 # (só muda o comentário de data/hora); as peças .N são o que importa.
 figuras/gerado/*.mp
+
+# Site estático gerado por tools/build_site.py -- a publicação de verdade
+# vive no repositório vinicius-mello.github.io; aqui é só build local.
+site_build/
+__pycache__/
+*.pyc
