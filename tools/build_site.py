@@ -173,7 +173,7 @@ def main():
             "answers": ans_by_num,
             "asset_prefix": "../",
         }
-        body = render_exercise_list(ex_items, ctx)
+        body = R.render_children(ex_root.children, ctx)
         page = render_chapter_page(c, chapters, body)
         with open(os.path.join(CHAPTERS_HTML, f"{c['slug']}.html"), "w", encoding="utf-8") as f:
             f.write(page)
@@ -183,30 +183,6 @@ def main():
     print(f"{len(chapters)} capítulos gerados em {CHAPTERS_HTML}")
 
 
-def render_exercise_list(ex_items, ctx):
-    out = ['<ol class="exlist toplevel">']
-    for num, node in ex_items:
-        inner = R.render_children(node.children, ctx)
-        answer_html = ""
-        ans_node = ctx["answers"].get(num)
-        if ans_node is not None:
-            actx = dict(ctx)
-            answer_html = R.render_children(ans_node.children, actx)
-        if answer_html.strip():
-            out.append(
-                f'<li id="ex-{num}" value="{num}" class="has-answer">'
-                f'<div class="ex-row">'
-                f'<div class="ex-body">{inner}</div>'
-                f'<span class="ans-badge" tabindex="0" role="button" '
-                f'aria-label="Mostrar resposta">resposta</span>'
-                f"</div>"
-                f'<div class="ans-pop">{answer_html}</div>'
-                f"</li>"
-            )
-        else:
-            out.append(f'<li id="ex-{num}" value="{num}"><div class="ex-body">{inner}</div></li>')
-    out.append("</ol>")
-    return "".join(out)
 
 
 def render_chapter_page(c, chapters, body):

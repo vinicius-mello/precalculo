@@ -60,7 +60,7 @@ VALUE_RE = re.compile(r"\\value\{(\w+)\}")
 
 
 class Node:
-    __slots__ = ("kind", "name", "args", "value", "fignum", "sc", "children", "num")
+    __slots__ = ("kind", "name", "args", "value", "fignum", "sc", "children", "num", "top")
 
     def __init__(self, kind, **kw):
         self.kind = kind
@@ -161,13 +161,14 @@ def number_items(root):
         cur = regs.get(target, 0)
         regs[target] = resolve(regs, val) if op == "set" else cur + resolve(regs, val)
 
-    def process_enumerate(children, regs):
+    def process_enumerate(children, regs, top):
         for child in children:
             if child.kind == "counterop":
                 apply_counterop(regs, child.sc)
             elif child.kind == "item":
                 regs["enumi"] = regs.get("enumi", 0) + 1
                 child.num = regs["enumi"]
+                child.top = top
                 walk(child.children, inside_item=True)
             elif child.kind == "env":
                 walk(child.children, inside_item=False)
@@ -175,7 +176,10 @@ def number_items(root):
     def walk(children, inside_item):
         for child in children:
             if child.kind == "env" and child.name == "enumerate":
-                process_enumerate(child.children, {"enumi": 0} if inside_item else registers)
+                if inside_item:
+                    process_enumerate(child.children, {"enumi": 0}, top=False)
+                else:
+                    process_enumerate(child.children, registers, top=True)
             elif child.kind == "env":
                 walk(child.children, inside_item)
             elif child.kind == "item":

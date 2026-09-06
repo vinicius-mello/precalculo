@@ -178,14 +178,30 @@ def render_node(node, ctx):
         return ""
     if node.kind == "item":
         num = getattr(node, "num", None)
+        is_top = getattr(node, "top", False)
         inner = render_children(node.children, ctx)
-        return f'<li value="{num}">{inner}</li>' if num else f"<li>{inner}</li>"
+        ans_node = ctx.get("answers", {}).get(num) if (is_top and num) else None
+        if ans_node is not None:
+            actx = dict(ctx)
+            answer_html = render_children(ans_node.children, actx)
+            return (
+                f'<li id="ex-{num}" value="{num}" class="has-answer">'
+                f'<div class="ex-row"><div class="ex-body">{inner}</div>'
+                f'<span class="ans-badge" tabindex="0" role="button" '
+                f'aria-label="Mostrar resposta">resposta</span></div>'
+                f'<div class="ans-pop">{answer_html}</div></li>'
+            )
+        if is_top and num:
+            return f'<li id="ex-{num}" value="{num}"><div class="ex-body">{inner}</div></li>'
+        return f"<li>{inner}</li>"
     if node.kind == "env":
         if node.name in ("tabular", "tabular*", "supertabular"):
             return render_table(node, ctx)
         inner = render_children(node.children, ctx)
         if node.name == "enumerate":
-            return f'<ol class="exlist">{inner}</ol>'
+            is_top = any(getattr(c, "top", False) for c in node.children if c.kind == "item")
+            cls = "exlist toplevel" if is_top else "exlist"
+            return f'<ol class="{cls}">{inner}</ol>'
         if node.name == "itemize":
             return f"<ul>{inner}</ul>"
         if node.name == "center":
