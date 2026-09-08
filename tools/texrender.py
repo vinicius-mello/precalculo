@@ -10,6 +10,8 @@ import re
 
 INLINE_MATH_RE = re.compile(r"(?<!\\)\$(.+?)(?<!\\)\$", re.S)
 DISPLAY_MATH_RE = re.compile(r"\\\[(.+?)\\\]", re.S)
+MBOX_RE = re.compile(r"\\mbox\b")
+ESCAPED_BRACE_RE = re.compile(r"\\([{}])")
 
 TEXT_CMDS = [
     (re.compile(r"\\textbf\{([^{}]*)\}"), r"<strong>\1</strong>"),
@@ -41,7 +43,11 @@ def protect_math(text):
     spans = []
 
     def repl(m):
-        spans.append(m.group(0))
+        # KaTeX não reconhece \mbox; \text tem a mesma sintaxe e cobre os
+        # usos deste corpus (rótulos de texto simples, às vezes com $...$
+        # aninhado, que \text também aceita).
+        span = MBOX_RE.sub(r"\\text", m.group(0))
+        spans.append(span)
         return f"\x00MATH{len(spans) - 1}\x00"
 
     text = DISPLAY_MATH_RE.sub(repl, text)
@@ -118,6 +124,7 @@ def render_text(raw, ctx):
         text = cmd_re.sub(cmd_html, text)
 
     text = text.replace("``", "&ldquo;").replace("''", "&rdquo;")
+    text = ESCAPED_BRACE_RE.sub(r"\1", text)
     text = DASH_RE.sub("&nbsp;", text)
     text = text.replace("\\\\", "<br>")
     text = re.sub(r"\n\s*\n", "</p><p>", text)
