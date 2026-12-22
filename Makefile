@@ -1,12 +1,18 @@
 MAIN := Precalculo
 
-.PHONY: all figuras indice limpa
+.PHONY: all capa figuras indice limpa
 
 # Compila o PDF completo. Na primeira vez, ou depois de mudar alguma
 # figura mfpic, rode `make figuras` antes.
-all:
+all: capa.pdf
 	pdflatex -interaction=nonstopmode $(MAIN).tex
 	pdflatex -interaction=nonstopmode $(MAIN).tex
+
+# Capa, desenhada em TikZ.
+capa: capa.pdf
+
+capa.pdf: capa.tex
+	pdflatex -interaction=nonstopmode capa.tex
 
 # Regenera as figuras MetaPost em figuras/gerado/*.N a partir dos comandos
 # mfpic dos capítulos. Necessário só quando uma figura muda ou quando as

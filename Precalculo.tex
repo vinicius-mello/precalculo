@@ -16,6 +16,7 @@
 \usepackage{multicol}
 \usepackage[metapost,truebbox]{mfpic}
 \usepackage[pdflatex]{graphicx}
+\usepackage{pdfpages}
 \usepackage{makeidx}
 \makeindex
 \usepackage[utf8]{inputenc}
@@ -102,6 +103,9 @@
 \usepackage[all]{hypcap}
 
 \begin{document}
+
+% Capa (capa.tex, compilada à parte por `make capa`)
+\includepdf{capa.pdf}
 
 % ---------------------------------------------------------------------------
 % Página de rosto

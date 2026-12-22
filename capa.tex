@@ -1,0 +1,70 @@
+% Capa de Exercícios de Pré-Cálculo (compile com `make capa`; gera capa.pdf).
+% Os quatro gráficos são as quatro partes do livro: uma cúbica (polinômios),
+% a exponencial e o logaritmo, simétricos em relação a y = x, e o seno.
+\documentclass{article}
+\usepackage[a4paper,margin=0pt]{geometry}
+\usepackage[scaled]{helvet}
+\renewcommand\familydefault{\sfdefault}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[brazil]{babel}
+\usepackage{tikz}
+\pagestyle{empty}
+
+\definecolor{Fundo}{HTML}{1F4E79}
+\definecolor{FundoEscuro}{HTML}{163A5C}
+\definecolor{Grade}{HTML}{3A6A96}
+\definecolor{Claro}{HTML}{CFE2F3}
+\definecolor{Amarelo}{HTML}{F2C14E}
+\definecolor{Coral}{HTML}{EF8A62}
+\definecolor{Verde}{HTML}{8CCB9B}
+\definecolor{Celeste}{HTML}{9DD1F1}
+
+\begin{document}
+\noindent
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[Fundo] (current page.south west) rectangle (current page.north east);
+  \fill[FundoEscuro] (current page.south west) rectangle
+    ([yshift=6cm]current page.south east);
+
+  % título
+  \node[anchor=north west,text=Claro,font=\fontsize{26}{30}\selectfont\bfseries]
+    at ([xshift=2.2cm,yshift=-3.2cm]current page.north west) {Exercícios de};
+  \node[anchor=north west,text=white,font=\fontsize{54}{60}\selectfont\bfseries]
+    at ([xshift=2.1cm,yshift=-4.6cm]current page.north west) {Pré-Cálculo};
+  \fill[Amarelo] ([xshift=2.2cm,yshift=-7.25cm]current page.north west)
+    rectangle ++(3.2cm,0.12cm);
+
+  % gráficos
+  \begin{scope}[shift={([yshift=-1.2cm]current page.center)},scale=1.25]
+    \clip (-7.2,-4.6) rectangle (7.2,4.6);
+    \draw[Grade,line width=0.3pt] (-7.2,-4.6) grid (7.2,4.6);
+    \draw[Claro!70,line width=0.8pt,-latex] (-7.2,0) -- (7.1,0);
+    \draw[Claro!70,line width=0.8pt,-latex] (0,-4.6) -- (0,4.5);
+    \draw[Claro!45,line width=0.8pt,dash pattern=on 4pt off 3pt]
+      (-4.6,-4.6) -- (4.6,4.6);
+    % seno
+    \draw[Celeste,line width=2.4pt,domain=-7.2:7.2,samples=200,smooth]
+      plot (\x,{1.6*sin(\x r)});
+    % cúbica
+    \draw[Amarelo,line width=2.4pt,domain=-3.95:2.35,samples=160,smooth]
+      plot (\x,{0.35*(\x+3)*(\x+1)*(\x-1.2)});
+    % exponencial e logaritmo
+    \draw[Coral,line width=2.4pt,domain=-7.2:1.55,samples=150,smooth]
+      plot (\x,{exp(\x)});
+    \draw[Verde,line width=2.4pt,domain=0.01:7.2,samples=200,smooth]
+      plot (\x,{ln(\x)});
+    \foreach \p/\c in {{(0,1)}/Coral,{(1,0)}/Verde,{(-3,0)}/Amarelo,{(-1,0)}/Amarelo}
+      \fill[\c] \p circle (0.11);
+  \end{scope}
+
+  % rodapé
+  \node[anchor=south west,text=white,font=\Large\bfseries]
+    at ([xshift=2.2cm,yshift=3.5cm]current page.south west)
+    {Grupo do Pré-Cálculo/UFBA};
+  \node[anchor=north west,text=Claro,font=\small,text width=15cm,align=left]
+    at ([xshift=2.2cm,yshift=3.2cm]current page.south west)
+    {Traduzidos e adaptados de \emph{Precalculus}, 3.ª edição,
+     de Carl Stitz e Jeff Zeager (CC BY-NC-SA 3.0)};
+\end{tikzpicture}
+\end{document}
